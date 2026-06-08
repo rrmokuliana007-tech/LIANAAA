@@ -121,6 +121,30 @@ body {
     opacity: 0.6;
 }
 
+/* Top nav links */
+.top-nav {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.top-nav-link {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 8px 22px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.5);
+    transition: all 0.3s ease;
+}
+.top-nav-link:hover {
+    background: var(--pink-light);
+    color: var(--pink-deep);
+    transform: translateY(-1px);
+}
+
 /* ============================================
    THE BOOK - Two-page spread
    ============================================ */
@@ -338,6 +362,14 @@ body {
     color: var(--text-soft);
     letter-spacing: 2px;
     font-weight: 400;
+}
+.add-more a {
+    text-decoration: none;
+    color: var(--text-soft);
+    transition: color 0.3s;
+}
+.add-more a:hover {
+    color: var(--pink-deep);
 }
 
 /* ============================================

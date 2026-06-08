@@ -1,12 +1,11 @@
 // ============================================
-// 🌊 MEMORIES - Beachy Photo Book 🌊
+// 💖 MEMORIES - Pink & Purple Photo Book 💜
 // ============================================
 
-// 📸 YOUR PHOTO ALBUM — ADD MORE SPREADS HERE 📸
+// 📸 YOUR PHOTO ALBUM
 // Each spread shows 2 photos (left + right page)
-// Just add a new entry below to add more pages!
 
-const SPREADS = [
+const BASE_SPREADS = [
     {
         left:  { src: "LIANA1.jpg",  caption: "sweet Liana",            page: 1 },
         right: { src: "LIANA2.jpg",  caption: "Liana's smile",          page: 2 },
@@ -15,16 +14,56 @@ const SPREADS = [
         left:  { src: "LIANA3.jpg",  caption: "lovely Liana",           page: 3 },
         right: { src: "LIANA3.jpg",  caption: "our favorite girl",      page: 4 },
     },
-    // 💖 ADD MORE SPREADS BELOW 💜
-    // {
-    //     left:  { src: "newphoto1.jpg",  caption: "sweet memory",       page: 5 },
-    //     right: { src: "newphoto2.jpg",  caption: "heart full of joy",  page: 6 },
-    // },
 ];
+
+// ---- Load custom memories from localStorage ----
+function loadCustomMemories() {
+    const raw = localStorage.getItem('custom_memories');
+    if (!raw) return [];
+    try {
+        return JSON.parse(raw);
+    } catch(e) {
+        return [];
+    }
+}
+
+// ---- Build full spreads array (base + custom) ----
+function buildSpreads() {
+    const customs = loadCustomMemories();
+    let allSpreads = [...BASE_SPREADS];
+    let pageNum = BASE_SPREADS.reduce((max, s) => Math.max(max, s.right.page), 0);
+
+    // Add custom memories as new spreads (2 per spread)
+    for (let i = 0; i < customs.length; i += 2) {
+        pageNum++;
+        const leftMem = customs[i];
+        const rightMem = customs[i + 1];
+        allSpreads.push({
+            left: {
+                src: leftMem.photo,
+                caption: leftMem.caption,
+                page: pageNum
+            },
+            right: rightMem ? {
+                src: rightMem.photo,
+                caption: rightMem.caption,
+                page: pageNum + 1
+            } : {
+                src: leftMem.photo,  // duplicate if odd number
+                caption: "add more soon! 💖",
+                page: pageNum + 1
+            }
+        });
+        if (rightMem) pageNum++;
+    }
+    return allSpreads;
+}
+
+let SPREADS = buildSpreads();
+let totalSpreads = SPREADS.length;
 
 // ---- Book state ----
 let currentSpread = 0;
-const totalSpreads = SPREADS.length;
 
 // ---- DOM refs ----
 const imgLeft      = document.getElementById('imgLeft');

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Login - Memories 💜</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(160deg, #FFD1DC 0%, #FDE2E7 20%, #ECE3F5 50%, #DDCEF2 75%, #FFD1DC 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 45px 40px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 15px 50px rgba(180,140,170,0.3);
+        }
+        .login-card h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            background: linear-gradient(135deg, #F0A8B8, #B399D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        .sub {
+            color: #B898A8;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+        }
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 25px;
+            background: #FFF5F8;
+            border-radius: 50px;
+            padding: 4px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: #B898A8;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            background: linear-gradient(135deg, #F0A8B8, #C9B1E8);
+            color: white;
+            box-shadow: 0 3px 12px rgba(200,150,180,0.3);
+        }
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            color: #8B6B7B;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #F8C8D4;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 16px;
+            color: #8B6B7B;
+            background: #FFF5F8;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #C9B1E8;
+            box-shadow: 0 0 0 4px rgba(201,177,232,0.15);
+        }
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #F0A8B8, #C9B1E8);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(200,150,180,0.3);
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(200,150,180,0.45);
+        }
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+        .msg {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+        .msg.error { color: #F0A8B8; }
+        .msg.success { color: #B399D4; }
+        .user-info {
+            background: #FFF5F8;
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin-top: 20px;
+            color: #8B6B7B;
+            font-size: 14px;
+        }
+        .user-info strong { color: #B399D4; }
+        .btn-logout {
+            margin-top: 12px;
+            padding: 10px 30px;
+            background: transparent;
+            border: 2px solid #F8C8D4;
+            color: #B898A8;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-logout:hover {
+            border-color: #F0A8B8;
+            color: #F0A8B8;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h1>Memories</h1>
+        <p class="sub">✦ your private album ✦</p>
+
+        <!-- Tabs -->
+        <div class="tabs" id="tabs">
+            <button class="tab active" onclick="switchTab('login')">💖 sign in</button>
+            <button class="tab" onclick="switchTab('signup')">✨ sign up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label>📧 email</label>
+                <input type="email" id="loginEmail" placeholder="you@email.com" required>
+            </div>
+            <div class="input-group">
+                <label>🔒 password</label>
+                <input type="password" id="loginPassword" placeholder="your password" required>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">♡ sign in ♡</button>
+            <p class="msg" id="loginMsg"></p>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+            <div class="input-group">
+                <label>💖 your name</label>
+                <input type="text" id="signupName" placeholder="Liana" required>
+            </div>
+            <div class="input-group">
+                <label>📧 email</label>
+                <input type="email" id="signupEmail" placeholder="you@email.com" required>
+            </div>
+            <div class="input-group">
+                <label>🔒 password</label>
+                <input type="password" id="signupPassword" placeholder="min 6 characters" required minlength="6">
+            </div>
+            <button type="submit" class="btn-login" id="signupBtn">✨ create account ✨</button>
+            <p class="msg" id="signupMsg"></p>
+        </form>
+
+        <!-- Logged In State -->
+        <div id="loggedInState" class="hidden">
+            <div class="user-info">
+                <p>welcome back, <strong id="displayName">friend</strong> 💜</p>
+                <p style="font-size:12px;opacity:0.7;" id="displayEmail"></p>
+            </div>
+            <button class="btn-logout" onclick="handleLogout()">sign out</button>
+            <a href="index.html" style="display:block;margin-top:15px;color:#C9B1E8;text-decoration:none;font-weight:600;">→ go to album</a>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // Supabase Setup
+        // ============================================
+        let supabase;
+        try {
+            supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } catch(e) {
+            document.getElementById('loginMsg').textContent = '⚠️ Configure supabase-config.js first!';
+            document.getElementById('loginMsg').className = 'msg error';
+        }
+
+        // ============================================
+        // Tab Switching
+        // ============================================
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('signupForm').classList.add('hidden');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('signupForm').classList.remove('hidden');
+                document.getElementById('loginForm').classList.add('hidden');
+            }
+            document.getElementById('loginMsg').textContent = '';
+            document.getElementById('signupMsg').textContent = '';
+        }
+
+        // ============================================
+        // Sign Up
+        // ============================================
+        async function handleSignup(e) {
+            e.preventDefault();
+            const btn = document.getElementById('signupBtn');
+            const msg = document.getElementById('signupMsg');
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+
+            btn.disabled = true;
+            btn.textContent = 'creating...';
+            msg.textContent = '';
+            msg.className = 'msg';
+
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: { data: { full_name: name } }
+            });
+
+            btn.disabled = false;
+            btn.textContent = '✨ create account ✨';
+
+            if (error) {
+                msg.textContent = error.message;
+                msg.className = 'msg error';
+            } else if (data.user) {
+                msg.textContent = '💜 check your email to confirm!';
+                msg.className = 'msg success';
+                // Auto-login if no email confirmation required
+                if (data.session) {
+                    checkSession();
+                }
+            }
+        }
+
+        // ============================================
+        // Sign In
+        // ============================================
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const msg = document.getElementById('loginMsg');
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            btn.disabled = true;
+            btn.textContent = 'signing in...';
+            msg.textContent = '';
+            msg.className = 'msg';
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            btn.disabled = false;
+            btn.textContent = '♡ sign in ♡';
+
+            if (error) {
+                msg.textContent = error.message;
+                msg.className = 'msg error';
+            } else {
+                msg.textContent = '💖 welcome back!';
+                msg.className = 'msg success';
+                checkSession();
+            }
+        }
+
+        // ============================================
+        // Logout
+        // ============================================
+        async function handleLogout() {
+            await supabase.auth.signOut();
+            checkSession();
+        }
+
+        // ============================================
+        // Check Session
+        // ============================================
+        async function checkSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            
+            if (session) {
+                // Logged in
+                document.getElementById('tabs').classList.add('hidden');
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('signupForm').classList.add('hidden');
+                document.getElementById('loggedInState').classList.remove('hidden');
+
+                const user = session.user;
+                const name = user.user_metadata?.full_name || user.email?.split('@')[0] || 'friend';
+                document.getElementById('displayName').textContent = name;
+                document.getElementById('displayEmail').textContent = user.email;
+
+                // Save to localStorage for other pages
+                localStorage.setItem('memories_user_id', user.id);
+                localStorage.setItem('memories_user_name', name);
+                localStorage.setItem('memories_user_email', user.email);
+                localStorage.setItem('memories_token', session.access_token);
+            } else {
+                // Logged out
+                document.getElementById('tabs').classList.remove('hidden');
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('signupForm').classList.add('hidden');
+                document.getElementById('loggedInState').classList.add('hidden');
+                localStorage.removeItem('memories_user_id');
+                localStorage.removeItem('memories_user_name');
+                localStorage.removeItem('memories_user_email');
+                localStorage.removeItem('memories_token');
+            }
+        }
+
+        // ============================================
+        // Init
+        // ============================================
+        checkSession();
+    </script>
+
+</body>
+</html>
