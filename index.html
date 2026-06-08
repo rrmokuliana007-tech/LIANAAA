@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 MEMORIES 💜</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating cute decorations -->
+    <div class="beach-bg">
+        <span>💕</span><span>💖</span><span>🌸</span><span>💗</span><span>✨</span>
+        <span>💝</span><span>🎀</span><span>💜</span><span>💕</span><span>🌸</span>
+        <span>💖</span><span>✨</span><span>💗</span><span>🎀</span><span>💝</span>
+    </div>
+
+    <!-- Book Container -->
+    <div class="book-wrapper">
+
+        <!-- Title / Cover Header -->
+        <header class="book-header">
+            <h1 class="book-title">Memories</h1>
+            <p class="book-subtitle">a collection of little moments</p>
+            <div class="book-divider">
+                <span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span>
+            </div>
+        </header>
+
+        <!-- The Open Book -->
+        <div class="book" id="theBook">
+            <!-- Left Page -->
+            <div class="page page-left" id="pageLeft">
+                <div class="page-content">
+                    <div class="photo-slot">
+                        <img id="imgLeft" src="foto.jpg" alt="Memory">
+                    </div>
+                    <div class="page-caption" id="captionLeft">
+                        <span>💖</span> a beautiful moment <span>💜</span>
+                    </div>
+                    <div class="page-number" id="pageNumLeft">1</div>
+                </div>
+            </div>
+
+            <!-- Spine -->
+            <div class="spine"></div>
+
+            <!-- Right Page -->
+            <div class="page page-right" id="pageRight">
+                <div class="page-content">
+                    <div class="photo-slot">
+                        <img id="imgRight" src="pic1.jpg" alt="Memory">
+                    </div>
+                    <div class="page-caption" id="captionRight">
+                        <span>💖</span> forever in my heart <span>💜</span>
+                    </div>
+                    <div class="page-number" id="pageNumRight">2</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="book-nav">
+            <button class="nav-btn prev-btn" id="prevBtn" onclick="prevPage()" disabled>
+                <span>◂</span> previous
+            </button>
+
+            <div class="page-indicator" id="pageIndicator">
+                spread 1 of 4
+            </div>
+
+            <button class="nav-btn next-btn" id="nextBtn" onclick="nextPage()">
+                next <span>▸</span>
+            </button>
+        </nav>
+
+        <!-- Add Your Own Page -->
+        <div class="add-more">
+            <p>✦ add more photos to keep the story going ✦</p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>made with <span>💖</span>  ·  cherishing every little moment  ·  <span>💜</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

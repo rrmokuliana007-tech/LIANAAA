@@ -1,0 +1,406 @@
+/* ============================================
+   💖 MEMORIES - Pink & Purple Photo Book 💜
+   Colors: Baby Pink + Light Lavender
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --pink-baby:    #FFD1DC;
+    --pink-light:   #FDE2E7;
+    --pink-medium:  #F8C8D4;
+    --pink-deep:    #F0A8B8;
+    --purple-light: #ECE3F5;
+    --purple-lav:   #DDCEF2;
+    --purple-medium:#C9B1E8;
+    --purple-deep:  #B399D4;
+    --white-soft:   #FFF5F8;
+    --text-warm:    #8B6B7B;
+    --text-soft:    #B898A8;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(160deg,
+        #FFD1DC 0%,
+        #FDE2E7 20%,
+        #ECE3F5 50%,
+        #DDCEF2 75%,
+        #FFD1DC 100%
+    );
+    min-height: 100vh;
+    color: var(--text-warm);
+    overflow-x: hidden;
+}
+
+/* ============================================
+   Floating Cute Decorations
+   ============================================ */
+.beach-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.beach-bg span {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.15;
+    animation: beachFloat 25s infinite ease-in-out;
+}
+
+.beach-bg span:nth-child(1)  { top: 8%;  left: 5%;  animation-delay: 0s;   }
+.beach-bg span:nth-child(2)  { top: 12%; left: 90%; animation-delay: -2s;  }
+.beach-bg span:nth-child(3)  { top: 50%; left: 3%;  animation-delay: -4s;  }
+.beach-bg span:nth-child(4)  { top: 70%; left: 88%; animation-delay: -6s;  }
+.beach-bg span:nth-child(5)  { top: 85%; left: 15%; animation-delay: -8s;  }
+.beach-bg span:nth-child(6)  { top: 35%; left: 92%; animation-delay: -10s; }
+.beach-bg span:nth-child(7)  { top: 20%; left: 8%;  animation-delay: -12s; }
+.beach-bg span:nth-child(8)  { top: 60%; left: 94%; animation-delay: -14s; }
+.beach-bg span:nth-child(9)  { top: 40%; left: 6%;  animation-delay: -16s; }
+.beach-bg span:nth-child(10) { top: 90%; left: 85%; animation-delay: -18s; }
+.beach-bg span:nth-child(11) { top: 15%; left: 11%; animation-delay: -20s; }
+.beach-bg span:nth-child(12) { top: 55%; left: 91%; animation-delay: -22s; }
+.beach-bg span:nth-child(13) { top: 75%; left: 4%;  animation-delay: -24s; }
+.beach-bg span:nth-child(14) { top: 30%; left: 87%; animation-delay: -7s;  }
+.beach-bg span:nth-child(15) { top: 45%; left: 2%;  animation-delay: -13s; }
+
+@keyframes beachFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25%      { transform: translateY(-20px) rotate(3deg); }
+    50%      { transform: translateY(-10px) rotate(-2deg); }
+    75%      { transform: translateY(-18px) rotate(4deg); }
+}
+
+/* ============================================
+   Wrapper
+   ============================================ */
+.book-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 20px;
+}
+
+/* ============================================
+   Book Header (Title)
+   ============================================ */
+.book-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.book-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 70px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep), var(--pink-deep));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 3px;
+    line-height: 1.2;
+}
+
+.book-subtitle {
+    font-size: 17px;
+    color: var(--text-soft);
+    letter-spacing: 5px;
+    text-transform: lowercase;
+    margin-top: 4px;
+}
+
+.book-divider {
+    margin-top: 14px;
+    font-size: 20px;
+    letter-spacing: 10px;
+    opacity: 0.6;
+}
+
+/* ============================================
+   THE BOOK - Two-page spread
+   ============================================ */
+.book {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    perspective: 2000px;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 10px 30px rgba(180, 140, 170, 0.3));
+    transition: transform 0.5s ease;
+}
+
+/* Flip animations */
+.book.flip-left  { animation: flipLeft 0.5s ease; }
+.book.flip-right { animation: flipRight 0.5s ease; }
+
+@keyframes flipLeft {
+    0%   { transform: rotateY(0deg); }
+    50%  { transform: rotateY(-8deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+@keyframes flipRight {
+    0%   { transform: rotateY(0deg); }
+    50%  { transform: rotateY(8deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+/* Individual Pages */
+.page {
+    flex: 1;
+    max-width: 480px;
+    min-height: 520px;
+    background: linear-gradient(180deg, #FFFDFE 0%, #FFF5F8 100%);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.page-left {
+    border-radius: 12px 0 0 12px;
+    box-shadow: inset -4px 0 15px rgba(180,140,170,0.08), -2px 0 8px rgba(180,140,170,0.06);
+}
+
+.page-right {
+    border-radius: 0 12px 12px 0;
+    box-shadow: inset 4px 0 15px rgba(180,140,170,0.08), 2px 0 8px rgba(180,140,170,0.06);
+}
+
+/* Spine between pages */
+.spine {
+    width: 20px;
+    background: linear-gradient(90deg,
+        rgba(200,160,190,0.12) 0%,
+        rgba(200,160,190,0.04) 30%,
+        rgba(200,160,190,0.01) 50%,
+        rgba(200,160,190,0.04) 70%,
+        rgba(200,160,190,0.12) 100%
+    );
+    flex-shrink: 0;
+}
+
+.page-content {
+    padding: 22px 28px 50px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* ============================================
+   Photo Slot (polaroid-style inside book)
+   ============================================ */
+.photo-slot {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+    box-shadow:
+        inset 0 0 30px rgba(200,160,190,0.06),
+        0 4px 15px rgba(180,140,170,0.15);
+    border: 5px solid white;
+    position: relative;
+}
+
+/* Cute corner decorations */
+.photo-slot::before {
+    content: '💖';
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    font-size: 20px;
+    z-index: 2;
+    filter: drop-shadow(0 2px 2px rgba(200,160,190,0.25));
+}
+
+.photo-slot::after {
+    content: '💜';
+    position: absolute;
+    bottom: -8px;
+    right: 14px;
+    font-size: 18px;
+    z-index: 2;
+    filter: drop-shadow(0 2px 2px rgba(200,160,190,0.25));
+}
+
+.photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.page:hover .photo-slot img {
+    transform: scale(1.04);
+}
+
+/* ============================================
+   Page Caption
+   ============================================ */
+.page-caption {
+    text-align: center;
+    padding: 16px 10px 0;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 19px;
+    color: var(--text-warm);
+    letter-spacing: 0.5px;
+}
+
+.page-caption span { font-size: 16px; }
+
+/* ============================================
+   Page Number
+   ============================================ */
+.page-number {
+    position: absolute;
+    bottom: 16px;
+    font-size: 13px;
+    color: var(--text-soft);
+    font-weight: 500;
+}
+
+.page-left .page-number  { right: 28px; }
+.page-right .page-number { left: 28px; }
+
+/* ============================================
+   Navigation
+   ============================================ */
+.book-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 10px 0;
+}
+
+.nav-btn {
+    background: linear-gradient(135deg, #FFF, var(--pink-light));
+    border: 2px solid var(--pink-medium);
+    color: var(--text-warm);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 12px rgba(200,140,170,0.15);
+    letter-spacing: 1px;
+}
+
+.nav-btn span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.prev-btn:hover span { transform: translateX(-3px); }
+.next-btn:hover span { transform: translateX(3px); }
+
+.nav-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+    border-color: var(--purple-medium);
+    color: var(--purple-deep);
+    box-shadow: 0 5px 20px rgba(180,140,190,0.3);
+    transform: translateY(-2px);
+}
+
+.nav-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+}
+
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.page-indicator {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 19px;
+    color: var(--text-soft);
+    min-width: 130px;
+    text-align: center;
+}
+
+/* ============================================
+   Add More Prompt
+   ============================================ */
+.add-more {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--text-soft);
+    letter-spacing: 2px;
+    font-weight: 400;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 15px;
+    color: var(--text-soft);
+    letter-spacing: 1px;
+}
+
+footer span {
+    animation: heartBeat 1.2s infinite ease-in-out;
+    display: inline-block;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.2); }
+    30%      { transform: scale(1); }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 850px) {
+    .book {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .page {
+        max-width: 420px;
+        min-height: auto;
+    }
+
+    .page-left {
+        border-radius: 12px 12px 0 0;
+        box-shadow: inset 0 -4px 15px rgba(180,140,170,0.08);
+    }
+
+    .page-right {
+        border-radius: 0 0 12px 12px;
+        box-shadow: inset 0 4px 15px rgba(180,140,170,0.08);
+    }
+
+    .spine { display: none; }
+
+    .book-title { font-size: 50px; }
+
+    .page-content { padding: 16px 20px 45px; }
+}
+
+@media (max-width: 480px) {
+    .book-title { font-size: 42px; }
+    .book-subtitle { font-size: 14px; letter-spacing: 3px; }
+    .page { max-width: 100%; }
+    .page-caption { font-size: 16px; }
+    .nav-btn { padding: 10px 20px; font-size: 14px; }
+    .book-nav { gap: 12px; }
+}
